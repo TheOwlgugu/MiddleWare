@@ -12,6 +12,7 @@ const TYPES = {
     2: { key: 'co2',   name: 'CO2',   unit: 'ppm',   min: 0,   max: 5000, scale: 1   },
     3: { key: 'humi',  name: '湿度',  unit: '%',     min: 0,   max: 100,  scale: 100 },
     4: { key: 'pm25',  name: 'PM2.5', unit: 'µg/m³', min: 0,   max: 1000, scale: 1   },
+    5: { key: 'soil',  name: '土壤湿度', unit: '%', min: 0, max: 100, scale: 10 },
 
     /* 98 = 网络测试帧：只做通信测试，不入库、不推 Unity */
     98: { key: 'test', name: '测试', unit: '', min: 0, max: 99999,
