@@ -4,7 +4,7 @@
 //   { "type": "cmd", "requestId": "17", "deviceId": 2, "port": 1, "code": 5 }
 //
 // 设备收到的格式（10 个 ASCII 字符）：
-//   "002100001S" = 设备 002、端口 1、指令 00001、校验 S
+//   "0021000014" = 设备 002、端口 1、指令 00001、校验 4
 //   设备号(3) + 端口(1) + 指令(5) + 校验(1)
 //   WiFi: 写 TCP socket，追加 '\n' 分帧
 //   LoRa: 10 字节原始载荷，通过 ChirpStack MQTT 命令 topic 下发
@@ -24,7 +24,7 @@ function checkChar(body) {
     return CHECK_CHARS[sum % CHECK_CHARS.length];
 }
 
-/** 拼设备帧："002100001S" */
+/** 拼设备帧："0021000014" */
 function buildFrame(deviceId, port, code) {
     const body = String(deviceId).padStart(3, '0')
                + String(port)
