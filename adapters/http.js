@@ -9,10 +9,14 @@ const registry = require('../infra/registry');
 const downlink = require('../core/downlink');
 const guard = require('../infra/guard');
 const mqttAdapter = require('./mqtt');
+const { createWebRouter } = require('./web');
 
 function start() {
     const app = express();
     const startedAt = Date.now();
+
+    const web = createWebRouter({ config: config.web, db, log });
+    app.use('/web-api', web);
 
     app.use((req, res, next) => {
         res.header('Access-Control-Allow-Origin', '*');
@@ -165,8 +169,8 @@ function start() {
     });
 
     return new Promise((resolve, reject) => {
-        const server = app.listen(config.HTTP_PORT, '0.0.0.0', () => {
-            log.info('HTTP 已监听', { port: config.HTTP_PORT });
+        const server = app.listen(config.HTTP_PORT, config.HTTP_HOST, () => {
+            log.info('HTTP 已监听', { host: config.HTTP_HOST, port: config.HTTP_PORT });
             resolve(server);
         });
         server.once('error', reject);

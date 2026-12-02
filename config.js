@@ -23,6 +23,13 @@ module.exports = {
     TCP_PORT:  port('TCP_PORT',  4000),
     WS_PORT:   port('WS_PORT',   8081),
     HTTP_PORT: port('HTTP_PORT', 3000),
+    HTTP_HOST: process.env.HTTP_HOST || '0.0.0.0',
+
+    web: {
+        origin: process.env.WEB_ORIGIN || '',
+        username: process.env.WEB_USERNAME || '',
+        passwordHash: process.env.WEB_PASSWORD_HASH || ''
+    },
 
     // Unity WebSocket 访问令牌（空 = 不校验，生产必须设置）
     WS_TOKEN: process.env.WS_TOKEN || '',
